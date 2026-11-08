@@ -52,7 +52,8 @@ Bernoulli and Drum voices, with a lookahead scheduler for sample-accurate timing
    at `localhost:5173` · `--base https://host/app.html` for any other host · `--code` emits just the
    paste-able code · `--kiosk` appends `&view=viewer` for a fullscreen output-only **experience** (a tiny
    ✎ chip returns to the editor) · `--cam` / `--mic` / `--image path.jpg` set the source. Prefer
-   `--live --kiosk` for "send someone the finished piece".
+   `--live --kiosk` for "send someone the finished piece", and add `--film` (`&res=full`) for a link that
+   will be filmed headless: the viewer then holds full resolution instead of dropping to 0.4 on a heavy chain.
 5. **Deliver.** Give the user the clickable share URL, a one-line description of what you built, and
    2–3 knobs they can ask you to tweak. Mention they can also open **Share ▾ → Load Config** in-app and
    paste the raw JSON or the code.

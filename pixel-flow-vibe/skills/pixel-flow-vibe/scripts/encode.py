@@ -54,6 +54,7 @@ def main():
     p.add_argument("--live", action="store_true", help="produce a link to the deployed site (%s) instead of a local file://; Nodes there is v2" % LIVE_HOST)
     p.add_argument("--dev", action="store_true", help="target the local apps/nodes vite dev server (%s) — v2 operators, no deploy needed" % DEV_HOST)
     p.add_argument("--kiosk", action="store_true", help="append &view=viewer so the app opens as a fullscreen output-only experience (a tiny ✎ chip returns to the editor)")
+    p.add_argument("--film", action="store_true", help="append &res=full: the viewer holds full resolution instead of backing off on a heavy chain (Nodes v2; for headless capture, where adaptive res floors at 0.4 and the take goes soft)")
     p.add_argument("--cam", action="store_true", help="set src.cam so the app requests the webcam on open")
     p.add_argument("--mic", action="store_true", help="set src.mic so the app requests the mic (FFT) on open")
     p.add_argument("--image", help="embed an image file as the source (src.image data URL)")
@@ -108,7 +109,7 @@ def main():
         return
 
     base = a.base or ("file://" + os.path.abspath(a.app))
-    url = base + "#cfg=" + b64 + ("&view=viewer" if a.kiosk else "")
+    url = base + "#cfg=" + b64 + ("&view=viewer" if a.kiosk else "") + ("&res=full" if a.film else "")
     print(url)
     sys.stderr.write("cfg %d bytes -> url %d chars\n" % (len(raw), len(url)))
 
